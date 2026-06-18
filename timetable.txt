@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vignan University - Smart Education</title>
+
+    <!-- Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #138808;
+            --secondary: #FF9933;
+            --dark: #000080;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5f7fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90vh;
+        }
+
+        .login-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dashboard {
+            display: none;
+            padding: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px;
+            background: #ddd;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h2>Vignan University</h2>
+    <div>
+        <a href="#" onclick="showAbout()" style="color:white;">About</a> |
+        <a href="#" onclick="showFeatures()" style="color:white;">Features</a> |
+        <a href="#" onclick="showContact()" style="color:white;">Contact</a>
+    </div>
+</div>
+
+<!-- Login -->
+<div class="login-container" id="loginSection">
+    <div class="login-card">
+        <h2 id="loginTitle">Login to Vignan University</h2>
+
+        <select id="role">
+            <option>Student</option>
+            <option>Teacher</option>
+            <option>Admin</option>
+        </select>
+
+        <input type="text" id="username" placeholder="Enter username">
+        <input type="password" id="password" placeholder="Enter password">
+
+        <button onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- Dashboard -->
+<div class="dashboard" id="dashboard">
+
+    <h2 id="welcome">Welcome</h2>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('home')">Dashboard</div>
+        <div class="tab" onclick="showTab('timetable')">Timetable</div>
+        <div class="tab" onclick="showTab('analytics')">Analytics</div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="home" class="tab-content active">
+        <h3>Today's Classes</h3>
+        <p>Maths - 9AM</p>
+        <p>Science - 10AM</p>
+    </div>
+
+    <!-- Timetable -->
+    <div id="timetable" class="tab-content">
+        <h3>Weekly Timetable</h3>
+        <table border="1" width="100%">
+            <tr>
+                <th>Day</th><th>Subject</th>
+            </tr>
+            <tr><td>Monday</td><td>Maths</td></tr>
+            <tr><td>Tuesday</td><td>Science</td></tr>
+        </table>
+    </div>
+
+    <!-- Analytics -->
+    <div id="analytics" class="tab-content">
+        <canvas id="chart"></canvas>
+    </div>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+
+function login() {
+    let user = document.getElementById("username").value;
+
+    if(user === "") {
+        alert("Enter username");
+        return;
+    }
+
+    document.getElementById("loginSection").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+
+    document.getElementById("welcome").innerText = "Welcome " + user;
+}
+
+function logout() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginSection").style.display = "flex";
+}
+
+function showTab(id) {
+    let tabs = document.querySelectorAll(".tab-content");
+    tabs.forEach(t => t.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+
+    let tabBtns = document.querySelectorAll(".tab");
+    tabBtns.forEach(t => t.classList.remove("active"));
+
+    event.target.classList.add("active");
+}
+
+function showAbout() {
+    alert("Vignan University Smart Education System");
+}
+
+function showFeatures() {
+    alert("Features:\n- Timetable\n- Analytics\n- Live Classes");
+}
+
+function showContact() {
+    alert("Contact:\nVignan University\nEmail: support@vignan.edu");
+}
+
+// Chart
+new Chart(document.getElementById("chart"), {
+    type: 'bar',
+    data: {
+        labels: ["Math", "Science", "English"],
+        datasets: [{
+            label: "Marks",
+            data: [80, 75, 90]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
